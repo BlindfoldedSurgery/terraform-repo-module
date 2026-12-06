@@ -129,28 +129,6 @@ resource "github_repository_ruleset" "default_checks" {
   }
 }
 
-resource "github_repository_ruleset" "blocked" {
-  count = !var.is_archive_prepared && length(var.blocked_branches) > 0 ? 1 : 0
-
-  name        = "Forbidden branches"
-  repository  = github_repository.main.name
-  target      = "branch"
-  enforcement = "active"
-
-  conditions {
-    ref_name {
-      include = formatlist("refs/heads/%s", var.blocked_branches)
-      exclude = []
-    }
-  }
-
-  rules {
-    creation         = true
-    update           = true
-    non_fast_forward = true
-  }
-}
-
 resource "github_actions_repository_permissions" "if_enabled" {
   count           = !var.is_archive_prepared && var.enable_actions ? 1 : 0
   enabled         = true

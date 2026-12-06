@@ -35,12 +35,6 @@ variable "allow_default_branch_protection_bypass" {
   description = "Allow administrators to bypass the branch protection for the default branch."
 }
 
-variable "blocked_branches" {
-  type        = list(string)
-  default     = ["master"]
-  description = "A list of branches that cannot be pushed to."
-}
-
 variable "is_public" {
   type    = bool
   default = true
