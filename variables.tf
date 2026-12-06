@@ -91,12 +91,6 @@ variable "allow_squash_merge" {
   description = "Allow PRs to be merged by squashing the PR's commits"
 }
 
-variable "enable_argocd_rules" {
-  type        = bool
-  default     = true
-  description = "Add branch protection for an Argo CD 'release' branch."
-}
-
 variable "include_required_meta_checks" {
   type    = bool
   default = true
