@@ -1,3 +1,9 @@
+## v12.0.0 (2026-12-06)
+
+
+- remove branch blocking
+- remove enable_argocd_rules option
+
 ## v11.4.0 (2026-11-01)
 
 ### Feat
