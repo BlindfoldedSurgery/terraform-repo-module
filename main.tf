@@ -89,7 +89,7 @@ resource "github_repository_ruleset" "default_forceless" {
 }
 
 resource "github_repository_ruleset" "default_checks" {
-  count = !var.is_archive_prepared && var.protect_default_branch ? 1 : 0
+  count = !var.is_archive_prepared && var.is_public && var.protect_default_branch ? 1 : 0
 
   name        = "Default Branch - Checks"
   repository  = github_repository.main.name
