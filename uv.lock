@@ -328,7 +328,7 @@ wheels = [
 
 [[package]]
 name = "terraform-repo-module"
-version = "12.0.0"
+version = "13.0.0"
 source = { virtual = "." }
 dependencies = [
     { name = "commitizen" },
