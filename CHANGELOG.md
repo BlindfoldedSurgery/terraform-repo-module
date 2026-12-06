@@ -1,3 +1,8 @@
+## v13.0.0 (2026-12-06)
+
+
+- don't protect private repo main branches
+
 ## v12.0.0 (2026-12-06)
 
 
