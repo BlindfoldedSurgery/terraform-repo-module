@@ -129,38 +129,6 @@ resource "github_repository_ruleset" "default_checks" {
   }
 }
 
-resource "github_repository_ruleset" "argocd" {
-  count = !var.is_archive_prepared && var.enable_argocd_rules ? 1 : 0
-
-  name        = "ArgoCD Branch"
-  repository  = github_repository.main.name
-  target      = "branch"
-  enforcement = "active"
-
-  conditions {
-    ref_name {
-      include = ["refs/heads/release"]
-      exclude = []
-    }
-  }
-
-  rules {
-    deletion                = true
-    non_fast_forward        = true
-    required_linear_history = true
-
-    required_status_checks {
-      dynamic "required_check" {
-        for_each = toset(local.required_meta_status_checks)
-
-        content {
-          context = required_check.key
-        }
-      }
-    }
-  }
-}
-
 resource "github_repository_ruleset" "blocked" {
   count = !var.is_archive_prepared && length(var.blocked_branches) > 0 ? 1 : 0
 
